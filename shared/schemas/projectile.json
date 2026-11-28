@@ -1,0 +1,31 @@
+{
+  "domain": "projectile",
+  "videoTemplate": "equation_sweep",
+  "extractionHints": "Extract a 2D projectile launch setup: initial_speed (m/s), launch_angle_deg (degrees above horizontal), initial_height (m, default 0), gravity (m/s^2, default 9.81), and linear air drag coefficient (default 0). Put defaults in assumptions and illegible values in uncertain.",
+  "specSchema": {
+    "type": "object",
+    "required": ["initial_speed", "launch_angle_deg", "initial_height", "gravity", "drag"],
+    "additionalProperties": false,
+    "properties": {
+      "initial_speed": { "type": "number" },
+      "launch_angle_deg": { "type": "number" },
+      "initial_height": { "type": "number" },
+      "gravity": { "type": "number" },
+      "drag": { "type": "number" }
+    }
+  },
+  "allowedPatchOps": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["op", "name", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "set_param" },
+        "name": { "enum": ["initial_speed", "launch_angle_deg", "initial_height", "gravity", "drag"] },
+        "value": { "type": "number" }
+      }
+    }
+  }
+}
+

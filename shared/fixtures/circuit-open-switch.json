@@ -1,0 +1,20 @@
+{
+  "domain": "circuit",
+  "title": "Open Switch Circuit",
+  "summary": "A 9V battery connected through an open switch to a 10-ohm bulb.",
+  "spec": {
+    "components": [
+      { "id": "B1", "type": "battery", "voltage": 9 },
+      { "id": "S1", "type": "switch", "closed": false },
+      { "id": "L1", "type": "bulb", "resistance": 10, "rated_voltage": 9 }
+    ],
+    "connections": [
+      ["B1.+", "S1.a"],
+      ["S1.b", "L1.a"],
+      ["L1.b", "B1.-"]
+    ]
+  },
+  "uncertain": ["S1"],
+  "assumptions": ["Switch S1 appears open in the diagram."]
+}
+

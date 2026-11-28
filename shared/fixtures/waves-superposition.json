@@ -1,0 +1,17 @@
+{
+  "domain": "waves",
+  "title": "Wave Superposition (2 Waves)",
+  "summary": "Two sinusoidal waves interfering in real time to demonstrate constructive and destructive superposition.",
+  "spec": {
+    "amplitude": 1.0,
+    "frequency": 1.0,
+    "wavelength": 4.0,
+    "phase_deg": 0,
+    "second_amplitude": 0.8,
+    "second_frequency": 1.2,
+    "second_wavelength": 3.2
+  },
+  "uncertain": [],
+  "assumptions": ["Linear superposition in a non-dispersive 1D medium."]
+}
+

@@ -1,0 +1,15 @@
+{
+  "domain": "projectile",
+  "title": "Projectile Launch (45°)",
+  "summary": "A ball launched at 20 m/s at 45° from ground level under Earth gravity.",
+  "spec": {
+    "initial_speed": 20,
+    "launch_angle_deg": 45,
+    "initial_height": 0,
+    "gravity": 9.81,
+    "drag": 0
+  },
+  "uncertain": [],
+  "assumptions": ["Negligible air drag (drag = 0) and standard Earth gravity 9.81 m/s²."]
+}
+

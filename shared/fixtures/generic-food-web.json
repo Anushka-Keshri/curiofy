@@ -1,0 +1,14 @@
+{
+  "domain": "generic",
+  "title": "Forest Food Web (Prey & Predator)",
+  "summary": "An ecological food web connecting grass, rabbits (prey), and foxes (predators) with population dynamics.",
+  "spec": {
+    "topic": "food_web",
+    "description": "Grass feeds rabbits and rabbits feed foxes in a closed forest ecosystem."
+  },
+  "uncertain": [],
+  "assumptions": [
+    "No built-in ecosystem plugin yet; routed to the sandboxed generic simulator."
+  ]
+}
+

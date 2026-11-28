@@ -1,0 +1,183 @@
+{
+  "domain": "circuit",
+  "videoTemplate": "circuit_basic",
+  "extractionHints": "Identify all DC circuit components: batteries (id like B1, voltage in Volts, terminals '+' and '-'), resistors (id like R1, resistance in Ohms, terminals 'a' and 'b'), bulbs (id like L1, resistance in Ohms, rated_voltage in Volts, terminals 'a' and 'b'), and switches (id like S1, closed boolean, terminals 'a' and 'b'). Connect terminals as pairs like ['B1.+', 'L1.a']. If a component value is illegible or missing, make a reasonable textbook assumption (e.g., 9V battery, 10 Ohm bulb rated 9V), list the assumption, and add the component id to uncertain.",
+  "specSchema": {
+    "type": "object",
+    "required": ["components", "connections"],
+    "additionalProperties": false,
+    "properties": {
+      "components": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": ["id", "type", "voltage"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "type": { "const": "battery" },
+                "voltage": { "type": "number" }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["id", "type", "resistance"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "type": { "const": "resistor" },
+                "resistance": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["id", "type", "resistance", "rated_voltage"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "type": { "const": "bulb" },
+                "resistance": { "type": "number", "exclusiveMinimum": 0 },
+                "rated_voltage": { "type": "number", "exclusiveMinimum": 0 }
+              }
+            },
+            {
+              "type": "object",
+              "required": ["id", "type", "closed"],
+              "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "type": { "const": "switch" },
+                "closed": { "type": "boolean" }
+              }
+            }
+          ]
+        }
+      },
+      "connections": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "string", "minLength": 3 }
+        }
+      }
+    }
+  },
+  "allowedPatchOps": {
+    "type": "array",
+    "items": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["op", "component"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "add_component" },
+            "component": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": ["id", "type", "voltage"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "type": { "const": "battery" },
+                    "voltage": { "type": "number" }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["id", "type", "resistance"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "type": { "const": "resistor" },
+                    "resistance": { "type": "number", "exclusiveMinimum": 0 }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["id", "type", "resistance", "rated_voltage"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "type": { "const": "bulb" },
+                    "resistance": { "type": "number", "exclusiveMinimum": 0 },
+                    "rated_voltage": { "type": "number", "exclusiveMinimum": 0 }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": ["id", "type", "closed"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "type": { "const": "switch" },
+                    "closed": { "type": "boolean" }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "id"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "remove_component" },
+            "id": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "id", "field", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "set_value" },
+            "id": { "type": "string", "minLength": 1 },
+            "field": {
+              "enum": ["voltage", "resistance", "rated_voltage", "closed"]
+            },
+            "value": { "type": ["number", "boolean"] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "connect" },
+            "from": { "type": "string", "minLength": 3 },
+            "to": { "type": "string", "minLength": 3 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "from", "to"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "disconnect" },
+            "from": { "type": "string", "minLength": 3 },
+            "to": { "type": "string", "minLength": 3 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "id"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "toggle_switch" },
+            "id": { "type": "string", "minLength": 1 },
+            "closed": { "type": "boolean" }
+          }
+        }
+      ]
+    }
+  }
+}
+

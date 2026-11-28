@@ -1,0 +1,33 @@
+{
+  "domain": "waves",
+  "videoTemplate": "equation_sweep",
+  "extractionHints": "Extract a 1D sinusoidal wave or two-wave superposition setup: amplitude (m), frequency (Hz), wavelength (m), phase_deg (degrees, default 0), and optional second_amplitude, second_frequency, second_wavelength for interference.",
+  "specSchema": {
+    "type": "object",
+    "required": ["amplitude", "frequency", "wavelength", "phase_deg"],
+    "additionalProperties": false,
+    "properties": {
+      "amplitude": { "type": "number" },
+      "frequency": { "type": "number" },
+      "wavelength": { "type": "number" },
+      "phase_deg": { "type": "number" },
+      "second_amplitude": { "type": "number" },
+      "second_frequency": { "type": "number" },
+      "second_wavelength": { "type": "number" }
+    }
+  },
+  "allowedPatchOps": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["op", "name", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "set_param" },
+        "name": { "enum": ["amplitude", "frequency", "wavelength", "phase_deg", "second_amplitude", "second_frequency", "second_wavelength"] },
+        "value": { "type": "number" }
+      }
+    }
+  }
+}
+

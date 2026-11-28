@@ -1,0 +1,33 @@
+{
+  "domain": "ecosystem",
+  "videoTemplate": "population_curve",
+  "extractionHints": "Extract a Lotka-Volterra predator-prey ecosystem: prey_initial, predator_initial, alpha (prey growth rate), beta (predation rate), gamma (predator death rate), delta (predator reproduction efficiency), and optional duration. Put defaults in assumptions.",
+  "specSchema": {
+    "type": "object",
+    "required": ["prey_initial", "predator_initial", "alpha", "beta", "gamma", "delta"],
+    "additionalProperties": false,
+    "properties": {
+      "prey_initial": { "type": "number" },
+      "predator_initial": { "type": "number" },
+      "alpha": { "type": "number" },
+      "beta": { "type": "number" },
+      "gamma": { "type": "number" },
+      "delta": { "type": "number" },
+      "duration": { "type": "number", "exclusiveMinimum": 0 }
+    }
+  },
+  "allowedPatchOps": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["op", "name", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "set_param" },
+        "name": { "enum": ["prey_initial", "predator_initial", "alpha", "beta", "gamma", "delta", "duration"] },
+        "value": { "type": "number" }
+      }
+    }
+  }
+}
+

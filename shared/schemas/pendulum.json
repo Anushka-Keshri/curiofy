@@ -1,0 +1,47 @@
+{
+  "domain": "pendulum",
+  "videoTemplate": "pendulum_motion",
+  "extractionHints": "Extract a simple or driven damped pendulum setup. Identify string length in meters ('length'), bob mass in kg ('mass'), gravity in m/s^2 ('gravity', default 9.81), damping coefficient ('damping', default 0), and starting angle from vertical in degrees ('initial_angle_deg'). Include optional 'driving_amplitude' and 'driving_frequency' only if a periodic driving force is shown. Put any assumed default values in 'assumptions' and illegible parameter names in 'uncertain'.",
+  "specSchema": {
+    "type": "object",
+    "required": ["length", "mass", "gravity", "damping", "initial_angle_deg"],
+    "additionalProperties": false,
+    "properties": {
+      "length": { "type": "number" },
+      "mass": { "type": "number" },
+      "gravity": { "type": "number" },
+      "damping": { "type": "number" },
+      "initial_angle_deg": { "type": "number" },
+      "initial_omega": { "type": "number" },
+      "driving_amplitude": { "type": "number" },
+      "driving_frequency": { "type": "number" },
+      "duration": { "type": "number", "exclusiveMinimum": 0 }
+    }
+  },
+  "allowedPatchOps": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": ["op", "name", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "const": "set_param" },
+        "name": {
+          "enum": [
+            "length",
+            "mass",
+            "gravity",
+            "damping",
+            "initial_angle_deg",
+            "initial_omega",
+            "driving_amplitude",
+            "driving_frequency",
+            "duration"
+          ]
+        },
+        "value": { "type": "number" }
+      }
+    }
+  }
+}
+

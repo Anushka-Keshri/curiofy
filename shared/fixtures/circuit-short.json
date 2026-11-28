@@ -1,0 +1,16 @@
+{
+  "domain": "circuit",
+  "title": "Shorted Battery",
+  "summary": "A 9V battery whose positive and negative terminals are wired directly together.",
+  "spec": {
+    "components": [
+      { "id": "B1", "type": "battery", "voltage": 9 }
+    ],
+    "connections": [
+      ["B1.+", "B1.-"]
+    ]
+  },
+  "uncertain": [],
+  "assumptions": ["Direct zero-resistance wire across battery terminals."]
+}
+

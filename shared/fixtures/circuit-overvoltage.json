@@ -1,0 +1,18 @@
+{
+  "domain": "circuit",
+  "title": "Overvoltage Bulb",
+  "summary": "A 9V battery connected directly to a bulb rated for only 6V.",
+  "spec": {
+    "components": [
+      { "id": "B1", "type": "battery", "voltage": 9 },
+      { "id": "L1", "type": "bulb", "resistance": 10, "rated_voltage": 6 }
+    ],
+    "connections": [
+      ["B1.+", "L1.a"],
+      ["L1.b", "B1.-"]
+    ]
+  },
+  "uncertain": [],
+  "assumptions": ["Bulb L1 is rated for 6V while battery B1 supplies 9V."]
+}
+

@@ -1,0 +1,14 @@
+{
+  "domain": "generic",
+  "title": "Converging Lens Ray Diagram",
+  "summary": "A thin converging convex lens forming a real or virtual image from three principal light rays.",
+  "spec": {
+    "topic": "ray_diagram",
+    "description": "Object placed in front of a thin converging lens with adjustable focal length f and object distance d_o."
+  },
+  "uncertain": [],
+  "assumptions": [
+    "No built-in optics plugin; routed to the sandboxed generic simulator."
+  ]
+}
+

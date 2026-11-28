@@ -1,0 +1,28 @@
+{
+  "domain": "equation",
+  "title": "Ohm's Law (I = V / R)",
+  "summary": "Current I as a function of voltage V with adjustable resistance R.",
+  "spec": {
+    "formula": "V / R",
+    "outputVar": "I",
+    "outputUnit": "A",
+    "xVar": "V",
+    "xRange": [0, 12],
+    "xUnit": "V",
+    "sliderVar": "R",
+    "variables": [
+      {
+        "name": "R",
+        "label": "Resistance",
+        "value": 10,
+        "min": 1,
+        "max": 50,
+        "step": 1,
+        "unit": "Ω"
+      }
+    ]
+  },
+  "uncertain": [],
+  "assumptions": ["Voltage plotted over 0–12 V; resistance slider ranges 1–50 Ω."]
+}
+

@@ -1,0 +1,101 @@
+{
+  "domain": "equation",
+  "videoTemplate": "equation_sweep",
+  "extractionHints": "Extract a mathematical or physics formula as an interactive graph spec. Put the right-hand side expression in 'formula' using mathjs syntax (e.g. 'V / R', 'I^2 * R', 'v0 * t + 0.5 * a * t^2'). Set 'outputVar' (dependent Y variable), 'xVar' (independent X variable), 'xRange' as [min, max], and 'variables' for all remaining parameters with sensible [min, max] ranges and initial 'value'. Pick the most interesting parameter as 'sliderVar'. Add any guessed ranges/defaults to 'assumptions' and uncertain symbols to 'uncertain'.",
+  "specSchema": {
+    "type": "object",
+    "required": [
+      "formula",
+      "outputVar",
+      "xVar",
+      "xRange",
+      "sliderVar",
+      "variables"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "formula": { "type": "string", "minLength": 1 },
+      "outputVar": { "type": "string", "minLength": 1 },
+      "outputUnit": { "type": "string" },
+      "xVar": { "type": "string", "minLength": 1 },
+      "xRange": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "number" }
+      },
+      "xUnit": { "type": "string" },
+      "sliderVar": { "type": "string", "minLength": 1 },
+      "variables": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "value", "min", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "value": { "type": "number" },
+            "min": { "type": "number" },
+            "max": { "type": "number" },
+            "step": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "type": "string" },
+            "label": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "allowedPatchOps": {
+    "type": "array",
+    "items": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["op", "name", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "set_param" },
+            "name": { "type": "string", "minLength": 1 },
+            "value": { "type": "number" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["op", "formula"],
+          "additionalProperties": false,
+          "properties": {
+            "op": { "const": "change_formula" },
+            "formula": { "type": "string", "minLength": 1 },
+            "outputVar": { "type": "string", "minLength": 1 },
+            "xVar": { "type": "string", "minLength": 1 },
+            "xRange": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            },
+            "sliderVar": { "type": "string", "minLength": 1 },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "value", "min", "max"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "value": { "type": "number" },
+                  "min": { "type": "number" },
+                  "max": { "type": "number" },
+                  "step": { "type": "number", "exclusiveMinimum": 0 },
+                  "unit": { "type": "string" },
+                  "label": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+

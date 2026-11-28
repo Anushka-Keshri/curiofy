@@ -1,0 +1,17 @@
+{
+  "domain": "ecosystem",
+  "title": "Predator–Prey Ecosystem (Lotka–Volterra)",
+  "summary": "Coupled rabbit (prey) and fox (predator) populations oscillating over time.",
+  "spec": {
+    "prey_initial": 30,
+    "predator_initial": 10,
+    "alpha": 0.8,
+    "beta": 0.04,
+    "gamma": 0.5,
+    "delta": 0.5,
+    "duration": 30
+  },
+  "uncertain": [],
+  "assumptions": ["Closed ecosystem without migration or carrying capacity limit."]
+}
+

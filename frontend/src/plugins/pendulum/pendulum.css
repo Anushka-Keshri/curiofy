@@ -1,0 +1,16 @@
+.pend-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  touch-action: none;
+}
+
+.pend-bob-handle {
+  cursor: grab;
+}
+
+.pend-bob-handle:active {
+  cursor: grabbing;
+}

@@ -1,0 +1,18 @@
+{
+  "domain": "circuit",
+  "title": "Single Bulb Circuit",
+  "summary": "A 9V battery powering a single 10-ohm bulb rated for 9V.",
+  "spec": {
+    "components": [
+      { "id": "B1", "type": "battery", "voltage": 9 },
+      { "id": "L1", "type": "bulb", "resistance": 10, "rated_voltage": 9 }
+    ],
+    "connections": [
+      ["B1.+", "L1.a"],
+      ["L1.b", "B1.-"]
+    ]
+  },
+  "uncertain": [],
+  "assumptions": ["Assumed standard 10-ohm bulb rated at 9V."]
+}
+

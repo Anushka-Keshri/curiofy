@@ -1,0 +1,113 @@
+.curiofy-circuit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.curiofy-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.curiofy-wire-flow {
+  stroke-dasharray: 8 12;
+  animation: curiofy-flow-forward var(--flow-duration, 1.2s) linear infinite;
+}
+
+.curiofy-wire-flow--reverse {
+  animation-name: curiofy-flow-reverse;
+}
+
+.curiofy-danger-pulse {
+  animation: curiofy-pulse 0.9s ease-in-out infinite;
+}
+
+.curiofy-spark {
+  animation: curiofy-flicker 0.32s steps(2) infinite;
+}
+
+.curiofy-switch {
+  cursor: pointer;
+}
+
+.curiofy-switch-arm {
+  transition: all 0.18s ease-out;
+}
+
+.curiofy-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.curiofy-badge--warn {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.curiofy-badge--err {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+}
+
+.curiofy-card-metrics {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: #94a3b8;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.curiofy-card-metrics strong {
+  color: #e2e8f0;
+}
+
+.curiofy-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+@keyframes curiofy-flow-forward {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes curiofy-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes curiofy-pulse {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes curiofy-flicker {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.3;
+  }
+}

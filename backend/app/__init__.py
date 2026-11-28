@@ -1,0 +1,2 @@
+"""Curiofy FastAPI backend package."""
+

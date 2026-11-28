@@ -1,0 +1,20 @@
+{
+  "domain": "circuit",
+  "title": "Two Bulbs in Series",
+  "summary": "A 9V battery powering two identical 10-ohm bulbs connected in series.",
+  "spec": {
+    "components": [
+      { "id": "B1", "type": "battery", "voltage": 9 },
+      { "id": "L1", "type": "bulb", "resistance": 10, "rated_voltage": 9 },
+      { "id": "L2", "type": "bulb", "resistance": 10, "rated_voltage": 9 }
+    ],
+    "connections": [
+      ["B1.+", "L1.a"],
+      ["L1.b", "L2.a"],
+      ["L2.b", "B1.-"]
+    ]
+  },
+  "uncertain": [],
+  "assumptions": ["Both bulbs assumed identical at 10 ohms and 9V rating."]
+}
+

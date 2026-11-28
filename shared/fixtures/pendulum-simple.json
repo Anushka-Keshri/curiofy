@@ -1,0 +1,18 @@
+{
+  "domain": "pendulum",
+  "title": "Simple Pendulum (1 m, Undamped)",
+  "summary": "A 1 kg bob on a 1.0 m string released from 20° under Earth gravity (9.81 m/s²) with zero damping.",
+  "spec": {
+    "length": 1.0,
+    "mass": 1.0,
+    "gravity": 9.81,
+    "damping": 0,
+    "initial_angle_deg": 20,
+    "duration": 10
+  },
+  "uncertain": [],
+  "assumptions": [
+    "Assumed Earth gravity g = 9.81 m/s² and negligible air resistance (damping = 0)."
+  ]
+}
+

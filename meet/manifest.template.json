@@ -1,0 +1,22 @@
+{
+  "addOns": {
+    "common": {
+      "name": "Curiofy",
+      "logoUrl": "https://YOUR_APP_ORIGIN/curiofy-logo.png",
+      "layoutProperties": {
+        "primaryColor": "#1d4ed8",
+        "secondaryColor": "#0f172a"
+      }
+    },
+    "meet": {
+      "web": {
+        "sidePanelUrl": "https://YOUR_APP_ORIGIN/side-panel",
+        "supportsScreenSharing": false,
+        "addOnOrigins": ["https://YOUR_APP_ORIGIN"],
+        "logoUrl": "https://YOUR_APP_ORIGIN/curiofy-logo.png",
+        "darkModeLogoUrl": "https://YOUR_APP_ORIGIN/curiofy-logo-dark.png"
+      }
+    }
+  }
+}
+
