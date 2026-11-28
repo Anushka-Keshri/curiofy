@@ -1,20 +1,23 @@
 # Deploying Curiofy to Google Cloud Run
 
-Curiofy runs as three Cloud Run resources:
-1. **`curiofy-backend`** (`backend/Dockerfile`): FastAPI API + Gemini + Firestore + GCS + Cloud TTS.
-2. **`curiofy-frontend`** (`frontend/Dockerfile`): React/Vite SPA served via Nginx with `/side-panel` SPA fallback and `/api` reverse proxy to `curiofy-backend`.
-3. **`curiofy-video-worker`** (`video-worker/Dockerfile`): Cloud Run Job running fixed Manim templates at `-ql` with ffmpeg and fonts.
+Curiofy deploys to **Google Cloud Run** as two fast web services (plus an optional Manim video Cloud Run Job):
 
-## Deploy All Three
-```bash
-chmod +x deploy/cloudrun-deploy.sh
-export GCP_PROJECT_ID="your-gcp-project-id"
-export GCP_REGION="us-central1"
-export GCS_BUCKET="your-gcs-bucket"
-export GEMINI_API_KEY="your-gemini-api-key"
-export VITE_GCP_PROJECT_NUMBER="your-numeric-project-number"
-./deploy/cloudrun-deploy.sh
-```
+1. **`curiofy-backend`** ([backend/Dockerfile](../backend/Dockerfile)): FastAPI API + Gemini + optional Firestore/GCS/Cloud TTS.
+2. **`curiofy-frontend`** ([frontend/Dockerfile](../frontend/Dockerfile)): React/Vite app served via Nginx, automatically reverse-proxying `/api/` and `/health` to `curiofy-backend`.
+3. **`curiofy-video-worker`** *(optional)* ([video-worker/Dockerfile](../video-worker/Dockerfile)): Manim Cloud Run Job (enable with `DEPLOY_VIDEO_WORKER=true`).
 
-After deployment, replace `https://YOUR_APP_ORIGIN` in `meet/manifest.template.json` with the printed `FRONTEND_URL`.
+## Quick Deploy (Backend + Frontend)
 
+1. Enable required APIs once on your GCP project:
+   ```bash
+   gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com --project=YOUR_PROJECT_ID --quiet
+   ```
+2. Run the deploy script:
+   ```bash
+   export GCP_PROJECT_ID="YOUR_PROJECT_ID"
+   export GCP_REGION="us-central1"
+   export GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+   ./deploy/cloudrun-deploy.sh
+   ```
+
+The script prints your public **`https://curiofy-frontend-...run.app`** URL ready to share for your hackathon demo.
